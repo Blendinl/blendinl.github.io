@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0a0a08; }
+    ::selection { background: #ff5c00; color: #0a0a08; }
+    a { color: #ff5c00; text-decoration: none; }
+    a:hover { color: #ffb38a; }
+  </style>
+</helmet>
+
+<div style="min-height: 100vh; background: #0a0a08; color: #e8e4de; font-family: 'JetBrains Mono', monospace; display: flex; justify-content: center; padding: 96px 16px 120px">
+  <div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 72px">
+
+    <!-- header -->
+    <header style="display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="width: 10px; height: 10px; background: {{ accent }}"></div>
+        <span style="font-size: 12px; letter-spacing: 0.2em; color: #6b6660">BLENDI_AHMETI</span>
+      </div>
+      <h1 style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: {{ accent }}; text-transform: uppercase">computer &amp; Embedded systems<br data-om-id="1c8cb120:17">engineer.</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #a39d95; max-width: 520px">MSc Computer &amp; Embedded Systems Engineering @ TU Delft. I write safe, robust code for things that fly, drive, and talk wirelessly.</p>
+      <div style="display: flex; gap: 24px; font-size: 13px">
+        <a href="mailto:blendia.25@gmail.com" style="color: {{ accent }}; border-bottom: 1px solid {{ accent }}; padding-bottom: 2px">blendia.25@gmail.com</a>
+        <a href="https://github.com/blendinl" target="_blank" style="color: {{ accent }}; border-bottom: 1px solid {{ accent }}; padding-bottom: 2px">github</a>
+        <a href="https://www.linkedin.com/in/blendimaiforti/" target="_blank" style="color: {{ accent }}; border-bottom: 1px solid {{ accent }}; padding-bottom: 2px">linkedin</a>
+        <span style="color: #6b6660">Delft, NL</span>
+      </div>
+    </header>
+
+    <!-- education -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.25em; color: {{ accent }}">[ EDUCATION ]</h2>
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c1a17; font-size: 13px; flex-wrap: wrap">
+          <span style="color: #e8e4de">MSc Computer &amp; Embedded Systems — TU Delft</span>
+          <span style="color: #6b6660; font-size: 12px">2023 — 2026</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c1a17; font-size: 13px; flex-wrap: wrap">
+          <span style="color: #e8e4de">BSc Electrical Engineering (honors) — TU/e</span>
+          <span style="color: #6b6660; font-size: 12px">2020 — 2023</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- experience -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.25em; color: {{ accent }}">[ EXPERIENCE ]</h2>
+      <div style="display: flex; flex-direction: column; margin-bottom: -16px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c1a17; font-size: 13px; flex-wrap: wrap">
+          <span style="color: #e8e4de">Electronics &amp; Control Engineer — DARE, STRATOS V navigation computer</span>
+          <span style="color: #6b6660; font-size: 12px">Oct 2024 — Aug 2025</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c1a17; font-size: 13px; flex-wrap: wrap">
+          <span style="color: #e8e4de">Teaching Assistant — Data Science &amp; AI for Engineers, TU Delft</span>
+          <span style="color: #6b6660; font-size: 12px">Oct 2023 — Aug 2025</span>
+        </div>
+      </div>
+      <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{ history }}" as="job" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #1c1a17; font-size: 13px; flex-wrap: wrap">
+              <span style="color: #e8e4de">{{ job.role }}</span>
+              <span style="color: #6b6660; font-size: 12px">{{ job.when }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+
+    <!-- projects -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.25em; color: {{ accent }}">[ PROJECTS ]</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+        <a href="https://www.adeneas-project.eu/" target="_blank" style="border: 1px solid #262320; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; color: inherit" style-hover="border: 1px solid #ff5c00">
+          <span style="font-size: 14px; font-weight: 700; color: #e8e4de">ADENEAS ↗</span>
+          <span style="font-size: 12px; line-height: 1.6; color: #a39d95">Safe, robust embedded wireless networking for aircraft-critical components.</span>
+          <span style="font-size: 11px; color: #6b6660">C/C++ · Contiki-NG · IoT</span>
+        </a>
+        <a href="https://studiegids.tue.nl/opleidingen/tue-honors-academy/bachelor-students/honors-tracks/smart-mobility/" target="_blank" style="border: 1px solid #262320; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; color: inherit" style-hover="border: 1px solid #ff5c00">
+          <span style="font-size: 14px; font-weight: 700; color: #e8e4de">Automated Shuttle Services ↗</span>
+          <span style="font-size: 12px; line-height: 1.6; color: #a39d95">Autonomous shuttle stack on the TU/e Smart Mobility track.</span>
+          <span style="font-size: 11px; color: #6b6660">ROS2 · CARLA · Autoware</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- stack -->
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.25em; color: {{ accent }}">[ STACK ]</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ skills }}" as="s" hint-placeholder-count="8">
+          <span style="font-size: 12px; padding: 6px 12px; border: 1px solid #262320; color: #a39d95">{{ s }}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #6b6660; padding-top: 8px">
+      <span>© 2026 BLENDI AHMETI</span>
+      <span style="color: {{ accent }}">■</span>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#ff5c00&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#ff5c00&quot;, &quot;#ff7a1a&quot;, &quot;#ff9d33&quot;, &quot;#e84a00&quot;] },
+  &quot;showHistory&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Content&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#ff5c00',
+      showHistory: this.props.showHistory ?? true,
+      history: [
+        { role: 'Research Assistant — TU/e, ECO group (wireless aircraft comms)', when: 'Dec 2022 — Aug 2023' },
+        { role: 'Teaching Assistant — 5ESE0 Systems, TU/e', when: 'Apr 2023 — Jul 2023' },
+        { role: 'Teaching Assistant — Concept vs Reality, TU/e', when: 'Nov 2022 — Feb 2023' },
+        { role: 'Teaching Assistant — Embedded Visual Control, TU/e', when: 'Oct 2022 — Dec 2022' },
+        { role: 'Teaching Assistant — 5ESE0 Systems, TU/e', when: 'Apr 2022 — Jul 2022' },
+        { role: 'Teaching Assistant — Dynamics for Automotive Applications, TU/e', when: 'Feb 2022 — Apr 2022' },
+      ],
+      skills: ['Rust', 'C', 'C++', 'Verilog', 'Scala', 'Python', 'CUDA', 'OpenCL', 'SIMD', 'Zephyr RTOS', 'ROS2', 'Contiki-NG', 'MATLAB'],
+    };
+  }
+}
+</script>
+</body>
+</html>
